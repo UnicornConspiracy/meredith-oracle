@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>🐑 Meredith Oracle</title>
 
 <style>
 
@@ -53,9 +52,27 @@ button{
 
 <h1>🐑 Meredith Oracle</h1>
 
+<p style="text-align:center;color:#aaa;">
+Tap wisely. The sheep are watching.
+</p>
+
 <div class="card">
-    <h2>🎵 Now Playing</h2>
-    <p>Festival schedule coming soon...</p>
+
+<h2>⏳ Meredith Countdown</h2>
+
+<p id="festivalStatus"></p>
+
+</div>
+
+
+<div class="card">
+   <h2>🎵 Festival Status</h2>
+
+    <p id="currentTime"></p>
+
+    <button onclick="showTime()">
+        Consult The Oracle Clock
+    </button>
 </div>
 
 <div class="card">
@@ -83,6 +100,52 @@ button{
 </div>
 
 <div class="card">
+
+<h2>🍺 How Cooked Am I?</h2>
+
+<button onclick="howCooked()">
+Assess My Situation
+</button>
+
+<p id="cooked"></p>
+
+</div>
+
+<div class="card">
+
+<h2>🎵 Who Should I See?</h2>
+
+<button onclick="recommendArtist()">
+Consult The Sheep
+</button>
+
+<p id="artist"></p>
+
+</div>
+
+<div class="card">
+
+<h2>🤔 How Good Of An Idea Is This?</h2>
+
+<button onclick="ideaCheck()">
+Ask The Oracle
+</button>
+
+<p id="idea"></p>
+
+</div>
+
+<div class="card">
+
+<h2>🐑 Sheep Oracle</h2>
+
+<button onclick="sheepOracle()">
+Consult Ancient Sheep Wisdom
+</button>
+
+<p id="sheep"></p>
+
+</div>
     <h2>👯 Lost Your Friends?</h2>
 
     <p>
@@ -94,6 +157,96 @@ button{
 </div>
 
 <script>
+const festivalStart = new Date("2026-12-11T10:00:00");
+const festivalEnd = new Date("2026-12-14T12:00:00");
+
+const acts = [
+
+{
+artist:"Hiatus Kaiyote",
+day:"Saturday",
+start:"19:50",
+end:"20:40"
+},
+
+{
+artist:"Eddy Current Suppression Ring",
+day:"Saturday",
+start:"21:05",
+end:"22:05"
+},
+
+{
+artist:"Underscores",
+day:"Saturday",
+start:"22:30",
+end:"23:30"
+},
+
+{
+artist:"FCUKERS",
+day:"Sunday",
+start:"00:00",
+end:"01:00"
+}
+
+];
+
+function oracleActSuggestion(){
+
+const act =
+acts[Math.floor(Math.random()*acts.length)];
+
+return act.artist;
+
+}
+
+function updateFestivalStatus(){
+
+const now = new Date();
+
+if(now < festivalStart){
+
+const diff = festivalStart - now;
+
+const days =
+Math.floor(diff / (1000 * 60 * 60 * 24));
+
+document.getElementById('festivalStatus').innerHTML =
+"🐑 Festival status: Anticipation.<br><br>" +
+"The esky is empty.<br>" +
+"The tent is packed.<br>" +
+"The countdown continues.<br><br>" +
+"<b>" + days + "</b> days remaining.";
+
+}
+else if(now > festivalEnd){
+
+document.getElementById('festivalStatus').innerHTML =
+"🍻 Meredith has concluded.<br><br>The sheep miss you.";
+
+}
+else{
+
+document.getElementById('festivalStatus').innerHTML =
+"🎵 Meredith is happening RIGHT NOW.";
+
+}
+
+}
+
+function showTime(){
+
+const now = new Date();
+
+document.getElementById('currentTime').innerHTML =
+"Current time: " +
+now.toLocaleTimeString();
+
+}
+
+showTime();
+updateFestivalStatus();
 
 function showWisdom(){
 
@@ -145,17 +298,156 @@ wisdom = late[Math.floor(Math.random()*late.length)];
 document.getElementById('oracle').innerText = wisdom;
 }
 
+function sheepOracle(){
+
+const wisdom = [
+
+"The act you are considering skipping will be brilliant.",
+
+"The correct number of beers is probably one fewer than planned.",
+
+"Your friends are closer than they appear.",
+
+"The sheep approve of dancing.",
+
+"Hydration increases festival powers.",
+
+"The next conversation will be memorable.",
+
+"Go see " + oracleActSuggestion() + ". The sheep insist.",
+
+"Trust your ears, not the hype.",
+
+"One random act will become your favourite memory.",
+
+"The sheep know where your tent is."
+
+];
+
+document.getElementById('sheep').innerHTML =
+wisdom[Math.floor(Math.random()*wisdom.length)];
+
+}
+
+function ideaCheck(){
+
+const ideas = [
+
+"✅ Excellent Idea<br><br>Drink some water.",
+
+"✅ Excellent Idea<br><br>Go see a band you've never heard of.",
+
+"✅ Excellent Idea<br><br>Put on sunscreen.",
+
+"⚠️ Questionable<br><br>Another beer might become three beers.",
+
+"⚠️ Questionable<br><br>You probably don't need festival merch number four.",
+
+"⚠️ Questionable<br><br>That shortcut looks longer than the normal route.",
+
+"❌ Bad Idea<br><br>Trusting your memory instead of the timetable.",
+
+"❌ Bad Idea<br><br>Starting a debate about the Hottest 100.",
+
+"🚨 Terrible Idea<br><br>Explaining cryptocurrency to strangers.",
+
+"🚨 Terrible Idea<br><br>Climbing things after midnight.",
+
+"🐑 Oracle Warning<br><br>The sheep remain unconvinced."
+
+];
+
+document.getElementById('idea').innerHTML =
+ideas[Math.floor(Math.random()*ideas.length)];
+
+}
+
+function recommendArtist(){
+
+const artists = [
+
+"🎸 Hiatus Kaiyote<br><br>If this makes sense immediately, you're listening wrong.",
+
+"🎸 Eddy Current Suppression Ring<br><br>Australian garage rock should probably be available on Medicare.",
+
+"🎸 Underscores<br><br>Your younger friends will act like they've known them forever.",
+
+"🎸 FCUKERS<br><br>This is either brilliant or you're standing too close to a speaker.",
+
+"🎸 DJ Seinfeld<br><br>You came for one song. You're leaving 90 minutes later.",
+
+"🎸 Dijon's Ghost Bathtub<br><br>This band may or may not exist. Trust The Oracle.",
+
+"🎸 The Dandy Warhols<br><br>You suddenly remember a song you haven't heard in 15 years."
+
+];
+
+document.getElementById('artist').innerHTML =
+artists[Math.floor(Math.random()*artists.length)];
+
+}
+function howCooked(){
+
+const levels = [
+
+"Rare 🥒<br>You still know where your camp is.",
+
+"Medium Rare 🍺<br>You are making questionable decisions confidently.",
+
+"Medium 🔥<br>You have checked the timetable six times.",
+
+"Well Done 🌶️<br>You just called three different people 'mate'.",
+
+"Extra Crispy 🚑<br>Your future self has concerns.",
+
+"Transcendental 🐑<br>The sheep are speaking directly to you."
+
+];
+
+document.getElementById('cooked').innerHTML =
+levels[Math.floor(Math.random()*levels.length)];
+
+}
 function getQuest(){
 
 const quests = [
 
+"Find someone who has been coming to Meredith longer than you've been an adult.",
+
 "Compliment a stranger's camp setup.",
-"Find someone who has attended 10+ Merediths.",
-"High-five someone wearing a ridiculous hat.",
-"Locate the best dance moves in sight.",
-"Trade a fun fact for a fun fact.",
-"Spot someone carrying something inflatable.",
-"Make somebody laugh."
+
+"Ask somebody for their favourite Meredith year.",
+
+"Locate an inflatable animal.",
+
+"Convince somebody the sheep select the lineup.",
+
+"Find a camp with fairy lights.",
+
+"Learn one new band's name.",
+
+"Find someone dancing harder than everybody else.",
+
+"Trade a snack with a stranger.",
+
+"Ask someone what act they're most excited for.",
+
+"Take a water break. This is now an official quest.",
+
+"Find the most Meredith-looking chair.",
+
+"Get a festival recommendation from a complete stranger.",
+
+"Count three people wearing bucket hats.",
+
+"Tell someone they have excellent taste in music.",
+
+"Locate somebody who clearly packed better than you.",
+
+"Stand at the back of a set and appreciate the sunset.",
+
+"Find someone who came alone and say hello."
+
 ];
 
 document.getElementById('quest').innerText =
