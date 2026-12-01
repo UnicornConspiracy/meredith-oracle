@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🐑 Meredith Oracle</title>
+
+<style>
+
+body{
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:20px;
+    max-width:700px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#ffd700;
+}
+
+.card{
+    background:#222;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#ffd700;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#oracle{
+    font-size:20px;
+    color:#90ee90;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🐑 Meredith Oracle</h1>
+
+<div class="card">
+    <h2>🎵 Now Playing</h2>
+    <p>Festival schedule coming soon...</p>
+</div>
+
+<div class="card">
+    <h2>⏭️ Up Next</h2>
+    <p>The Oracle is consulting the sheep...</p>
+</div>
+
+<div class="card">
+    <h2>🍻 Meredith Wisdom</h2>
+    <p id="oracle">Press the button below.</p>
+
+    <button onclick="showWisdom()">
+        Consult Oracle
+    </button>
+</div>
+
+<div class="card">
+    <h2>🎲 Side Quest</h2>
+
+    <button onclick="getQuest()">
+        Give Me A Side Quest
+    </button>
+
+    <p id="quest"></p>
+</div>
+
+<div class="card">
+    <h2>👯 Lost Your Friends?</h2>
+
+    <p>
+    Stop walking in circles.<br><br>
+
+    Send message:<br>
+    "At meeting point. Waiting 15 mins."
+    </p>
+</div>
+
+<script>
+
+function showWisdom(){
+
+const hour = new Date().getHours();
+
+let wisdom;
+
+if(hour < 19){
+
+const early = [
+
+"Hydration is punk.",
+"Put sunscreen on your ears.",
+"Future You wants water.",
+"Just because it's cloudy doesn't mean you're safe.",
+"Eat something containing actual nutrients."
+
+];
+
+wisdom = early[Math.floor(Math.random()*early.length)];
+
+}else if(hour < 24){
+
+const night = [
+
+"Your tent is not where you think it is.",
+"Nobody has ever regretted taking a jacket.",
+"That shortcut isn't.",
+"The next drink is the one doing the damage.",
+"Trust the schedule, not your memory.",
+"You're louder than you think.",
+"Future You is filing a complaint."
+];
+
+wisdom = night[Math.floor(Math.random()*night.length)];
+
+}else{
+
+const late = [
+
+"Go to bed.",
+"Seriously.",
+"Why are you still awake?"
+];
+
+wisdom = late[Math.floor(Math.random()*late.length)];
+}
+
+document.getElementById('oracle').innerText = wisdom;
+}
+
+function getQuest(){
+
+const quests = [
+
+"Compliment a stranger's camp setup.",
+"Find someone who has attended 10+ Merediths.",
+"High-five someone wearing a ridiculous hat.",
+"Locate the best dance moves in sight.",
+"Trade a fun fact for a fun fact.",
+"Spot someone carrying something inflatable.",
+"Make somebody laugh."
+];
+
+document.getElementById('quest').innerText =
+quests[Math.floor(Math.random()*quests.length)];
+
+}
+
+</script>
+
+</body>
+</html>
