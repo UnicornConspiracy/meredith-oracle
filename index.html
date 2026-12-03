@@ -76,8 +76,32 @@ Tap wisely. The sheep are watching.
 </div>
 
 <div class="card">
-    <h2>⏭️ Up Next</h2>
-    <p>The Oracle is consulting the sheep...</p>
+
+<h2>📅 Festival Timetable</h2>
+
+<button onclick="showFriday()">
+Friday
+</button>
+
+<button onclick="showSaturday()">
+Saturday
+</button>
+
+<button onclick="showSunday()">
+Sunday
+</button>
+
+<p id="timetable"></p>
+
+</div>
+
+
+<button onclick="showArtistGuide()">
+Consult The Lineup
+</button>
+
+<p id="artistGuide"></p>
+
 </div>
 
 <div class="card">
@@ -137,23 +161,17 @@ Ask The Oracle
 
 <div class="card">
 
-<h2>🐑 Sheep Oracle</h2>
+<h2>👯 Lost Your Friends?</h2>
 
-<button onclick="sheepOracle()">
-Consult Ancient Sheep Wisdom
-</button>
+<p>
+Stop walking in circles.<br><br>
 
-<p id="sheep"></p>
+Send message:<br>
+"At meeting point. Waiting 15 mins."
+</p>
 
-</div>
-    <h2>👯 Lost Your Friends?</h2>
 
-    <p>
-    Stop walking in circles.<br><br>
 
-    Send message:<br>
-    "At meeting point. Waiting 15 mins."
-    </p>
 </div>
 
 <script>
@@ -166,28 +184,32 @@ const acts = [
 artist:"Hiatus Kaiyote",
 day:"Saturday",
 start:"19:50",
-end:"20:40"
+end:"20:40",
+next:"Eddy Current Suppression Ring"
 },
 
 {
 artist:"Eddy Current Suppression Ring",
 day:"Saturday",
 start:"21:05",
-end:"22:05"
+end:"22:05",
+next:"Underscores"
 },
 
 {
 artist:"Underscores",
 day:"Saturday",
 start:"22:30",
-end:"23:30"
+end:"23:30",
+next:"FCUKERS"
 },
 
 {
 artist:"FCUKERS",
 day:"Sunday",
 start:"00:00",
-end:"01:00"
+end:"01:00",
+next:"The sheep have no further guidance."
 }
 
 ];
@@ -211,6 +233,15 @@ const diff = festivalStart - now;
 
 const days =
 Math.floor(diff / (1000 * 60 * 60 * 24));
+
+const hours =
+Math.floor(
+(diff % (1000 * 60 * 60 * 24))
+/ (1000 * 60 * 60)
+);
+
+"<b>" + days + "</b> days and <b>" +
+hours + "</b> hours remaining."
 
 document.getElementById('festivalStatus').innerHTML =
 "🐑 Festival status: Anticipation.<br><br>" +
@@ -239,14 +270,72 @@ function showTime(){
 
 const now = new Date();
 
+const sheepAdvice = [
+
+"You are exactly where you should be.",
+
+"Stay at the stage.",
+
+"The sheep approve of this decision.",
+
+"The next act might become your favourite.",
+
+"Future You will remember this set.",
+
+"Hydration remains a valid strategy.",
+
+"This is not the time to go back to camp.",
+
+"Your friends will find you eventually.",
+
+"The shortcut is probably longer.",
+
+"One more band.",
+
+"The sheep sense excellent vibes.",
+
+"Don't overthink it. Stay for the next song."
+
+];
+
+const advice =
+sheepAdvice[Math.floor(Math.random()*sheepAdvice.length)];
+
+const act =
+acts[Math.floor(Math.random()*acts.length)];
+
 document.getElementById('currentTime').innerHTML =
-"Current time: " +
-now.toLocaleTimeString();
+
+"🕒 Current Time: " +
+
+now.toLocaleTimeString([], {
+hour: 'numeric',
+minute: '2-digit'
+}) +
+
+"<br><br>" +
+
+"🎵 Now Playing:<br>" +
+
+act.artist +
+
+"<br><br>" +
+
+"⏭️ Up Next:<br>" +
+
+act.next +
+
+"<br><br>" +
+
+"🐑 Oracle Advice:<br>" +
+
+advice;
 
 }
 
 showTime();
-updateFestivalStatus();
+updateFestivalStatus()
+setInterval(updateFestivalStatus,60000);
 
 function showWisdom(){
 
@@ -254,7 +343,7 @@ const hour = new Date().getHours();
 
 let wisdom;
 
-if(hour < 19){
+if(hour >= 2 && hour < 19){
 
 const early = [
 
@@ -268,7 +357,8 @@ const early = [
 
 wisdom = early[Math.floor(Math.random()*early.length)];
 
-}else if(hour < 24){
+}
+else if(hour >= 19){
 
 const night = [
 
@@ -279,23 +369,28 @@ const night = [
 "Trust the schedule, not your memory.",
 "You're louder than you think.",
 "Future You is filing a complaint."
+
 ];
 
 wisdom = night[Math.floor(Math.random()*night.length)];
 
-}else{
+}
+else{
 
 const late = [
 
 "Go to bed.",
 "Seriously.",
 "Why are you still awake?"
+
 ];
 
 wisdom = late[Math.floor(Math.random()*late.length)];
+
 }
 
 document.getElementById('oracle').innerText = wisdom;
+
 }
 
 function sheepOracle(){
@@ -408,6 +503,209 @@ document.getElementById('cooked').innerHTML =
 levels[Math.floor(Math.random()*levels.length)];
 
 }
+
+const artistGuide = [
+
+{
+name:"Hiatus Kaiyote",
+time:"Saturday 7:50 - 8:40pm",
+bio:"Melbourne future-soul legends.",
+hits:[
+"Red Room",
+"Nakamarra",
+"Breathing Underwater"
+]
+},
+
+{
+name:"Eddy Current Suppression Ring",
+time:"Saturday 9:05 - 10:05pm",
+bio:"Australian garage-rock legends.",
+hits:[
+"Which Way To Go",
+"Get Up Morning",
+"Wrapped Up"
+]
+},
+{
+name:"Underscores",
+time:"Saturday 10:30 - 11:30pm",
+bio:"Hyperpop artist known for chaotic, energetic live shows.",
+hits:[
+"locals (girls like us)",
+"Cops and robbers",
+"Old money bitch"
+]
+},
+
+{
+name:"FCUKERS",
+time:"Sunday 12:00 - 1:00am",
+bio:"New York dance-punk outfit built for late-night festival energy.",
+hits:[
+"Bon Bon",
+"Homie Don't Shake",
+"I Like It Like That"
+]
+}
+
+];
+
+function showArtistGuide(){
+
+const artist =
+artistGuide[Math.floor(Math.random()*artistGuide.length)];
+
+document.getElementById('artistGuide').innerHTML =
+
+"<span style='color:#ffd700;font-size:22px;font-weight:bold'>" +
+artist.name +
+"</span><br><br>" +
+
+"⏰ " + artist.time + "<br><br>" +
+
+artist.bio + "<br><br>" +
+
+"🎵 Top Tracks:<br>" +
+
+"• " + artist.hits[0] + "<br>" +
+
+"• " + artist.hits[1] + "<br>" +
+
+"• " + artist.hits[2] +
+
+"<br><br>" +
+
+"<a target='_blank' href='https://open.spotify.com/search/" +
+encodeURIComponent(artist.name) +
+"'>Open in Spotify</a>";
+
+}
+
+function copyMeetingPoint(){
+
+navigator.clipboard.writeText(
+"At meeting point. Waiting 15 mins."
+);
+
+alert("Meeting point message copied.");
+}
+
+function showFriday(){
+
+document.getElementById('timetable').innerHTML =
+
+"<b>Friday</b><br><br>" +
+
+"3:10pm - 3:45pm Smoking Ceremony<br>" +
+
+"3:45pm - 3:55pm Welcome To Country<br>" +
+
+"4:00pm - 4:40pm Media Puzzle<br>" +
+
+"5:00pm - 5:40pm Miles Nauta<br>" +
+
+"6:00pm - 6:40pm Ella Thompson<br>" +
+
+"6:40pm Housekeeping<br>" +
+
+"7:05pm - 7:45pm Spike Fuck<br>" +
+
+"8:05pm - 8:50pm Suzanne Ciani<br>" +
+
+"9:25pm - 10:25pm Dijon<br>" +
+
+"11:00pm - 11:50pm The Dandy Warhols<br>" +
+
+"12:20am - 1:05am Fat Dog<br>" +
+
+"1:20am - 2:00am Sophia Stel<br>" +
+
+"2:10am - 2:55am DJ Love<br>" +
+
+"3:00am - 4:00am Emelyne<br>" +
+
+"4:00am - 10:00am Silence Wedge";
+``
+
+}
+
+function showSaturday(){
+
+document.getElementById('timetable').innerHTML =
+
+"<b>Saturday</b><br><br>" +
+
+"10:00am - 10:40am City of Ballarat Municipal Brass Band<br>" +
+
+"11:00am - 11:40am Blue Communications<br>" +
+
+"12:00pm - 12:40pm Tara Clerkin Trio<br>" +
+
+"1:00pm - 1:40pm Docker River Band<br>" +
+
+"2:00pm - 2:40pm Twisted Teens<br>" +
+
+"3:00pm - 3:40pm Killing Heidi<br>" +
+
+"3:40pm Housekeeping<br>" +
+
+"4:10pm - 5:00pm D Train & Mondo Freaks<br>" +
+
+"5:20pm - 6:20pm Jorg Kuning<br>" +
+
+"6:40pm - 7:20pm Show Me The Body<br>" +
+
+"7:20pm Housekeeping<br>" +
+
+"7:50pm - 8:40pm Hiatus Kaiyote<br>" +
+
+"9:05pm - 10:05pm Eddy Current Suppression Ring<br>" +
+
+"10:30pm - 11:30pm Underscores<br>" +
+
+"12:00am - 1:00am FCUKERS<br>" +
+
+"1:18am - 1:30am Meredith Sky Show<br>" +
+
+"1:30am - 3:00am DJ Seinfeld<br>" +
+
+"3:00am - 5:00am Yikes<br>" +
+
+"5:00am - 7:00am Marcellus Pittman";
+
+}
+
+function showSunday(){
+
+document.getElementById('timetable').innerHTML =
+
+"<b>Sunday</b><br><br>" +
+
+"7:00am - 9:00am Silence Wedge<br>" +
+
+"9:00am - 9:40am Master Song Tai Chi<br>" +
+
+"10:00am - 10:40am Nū<br>" +
+
+"11:00am - 11:40am Hana Stretton<br>" +
+
+"12:00pm - 12:40pm The Bures Band<br>" +
+
+"1:00pm - 1:40pm Birdsnake<br>" +
+
+"2:00pm - 2:30pm The Meredith Gift (with Gabriella Bartonova and The Huxleys)<br>" +
+
+"2:30pm - 3:00pm Salmon Sisters<br>" +
+
+"Special Guest MC Zelda Moon<br><br>" +
+
+"4:30pm 🚪 Gates Close<br>" +
+
+"🐑 The sheep would like to remind you that work starts tomorrow.";
+
+}
+
 function getQuest(){
 
 const quests = [
