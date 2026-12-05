@@ -71,6 +71,10 @@ The echidna remembers.
 
 <h2>🦔 Echidna Trail</h2>
 
+<button onclick="clearEchidnaTrail()">
+🗑️ Clear Trail
+</button>
+
 <p id="echidnaPicks">
 No acts saved yet.
 </p>
@@ -280,7 +284,7 @@ return act.artist;
 function updateFestivalStatus(){
 
 const now = new Date();
-const festivalStart = new Date("2026-12-11T10:00:00");
+const festivalStart = new Date("2026-12-11T15:10:00");
 
 const diff = festivalStart - now;
 
@@ -650,30 +654,30 @@ function showFriday(){
 
 document.getElementById('timetable').innerHTML =
 
-"<b>FRIDAY</b><br><br>" +
+"<span style='color:#90ee90;font-size:36px;font-weight:900;text-transform:uppercase'>FRIDAY</span><br><br>" +
 
 "3:10pm - 3:45pm<br>" +
-"<span onclick=\"addEchidnaPick('SMOKING CEREMONY')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Smoking Ceremony</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SMOKING CEREMONY','FRIDAY','3:10pm - 3:45pm',1510)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Smoking Ceremony</b></span><br>" +
 "<span style='color:#ffd700'>Cultural Ceremony</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Traditional opening ceremony in the Sup'.</span><br><br>" +
 
 "3:45pm - 3:55pm<br>" +
-"<span onclick=\"addEchidnaPick('WELCOME TO COUNTRY')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Welcome To Country</b></span><br>" +
+"<span onclick=\"addEchidnaPick('WELCOME TO COUNTRY','FRIDAY','3:45pm - 3:55pm',1545)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Welcome To Country</b></span><br>" +
 "<span style='color:#ffd700'>Cultural Welcome</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Traditional welcome to Wadawurrung Country.</span><br><br>" +
 
 "4:00pm - 4:40pm<br>" +
-"<span onclick=\"addEchidnaPick('MEDIA PUZZLE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Media Puzzle</b></span><br>" +
+"<span onclick=\"addEchidnaPick('MEDIA PUZZLE','FRIDAY','4:00pm - 4:40pm',1600)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Media Puzzle</b></span><br>" +
 "<span style='color:#ffd700'>Egg Punk / Synthpunk</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Quirky, lo-fi synth-punk with raw DIY energy.</span><br><br>" +
 
 "5:00pm - 5:40pm<br>" +
-"<span onclick=\"addEchidnaPick('MILES NAUTA')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Miles Nauta</b></span><br>" +
+"<span onclick=\"addEchidnaPick('MILES NAUTA','FRIDAY','5:00pm - 5:40pm',1700)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Miles Nauta</b></span><br>" +
 "<span style='color:#ffd700'>Hip-Hop / Rap</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Laid-back Australian hip-hop for an easy afternoon groove.</span><br><br>" +
 
 "6:00pm - 6:40pm<br>" +
-"<span onclick=\"addEchidnaPick('ELLA THOMPSON')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Ella Thompson</b></span><br>" +
+"<span onclick=\"addEchidnaPick('ELLA THOMPSON','FRIDAY','6:00pm - 6:40pm',1800)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Ella Thompson</b></span><br>" +
 "<span style='color:#ffd700'>Classic & Contemporary Soul</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Warm cinematic soul inspired by the 60s and 70s.</span><br><br>" +
 
@@ -683,47 +687,47 @@ document.getElementById('timetable').innerHTML =
 "<span style='color:#aaa;font-size:14px'>Festival announcements, safety reminders and updates.</span><br><br>" +
 
 "7:05pm - 7:45pm<br>" +
-"<span onclick=\"addEchidnaPick('SPIKE FUCK')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Spike Fuck</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SPIKE FUCK','FRIDAY','7:05pm - 7:45pm',1905)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Spike Fuck</b></span><br>" +
 "<span style='color:#ffd700'>Post-Punk / New Wave</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Dark, confrontational post-punk for adventurous listeners.</span><br><br>" +
 
 "8:05pm - 8:50pm<br>" +
-"<span onclick=\"addEchidnaPick('SUZANNE CIANI')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Suzanne Ciani</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SUZANNE CIANI','FRIDAY','8:05pm - 8:50pm',2005)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Suzanne Ciani</b></span><br>" +
 "<span style='color:#ffd700'>Modular Synth / Ambient</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Legendary synth pioneer creating immersive ambient soundscapes.</span><br><br>" +
 
 "9:25pm - 10:25pm<br>" +
-"<span onclick=\"addEchidnaPick('DIJON')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Dijon</b></span><br>" +
+"<span onclick=\"addEchidnaPick('DIJON','FRIDAY','9:25pm - 10:25pm',2125)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Dijon</b></span><br>" +
 "<span style='color:#ffd700'>Alt R&B / Neo-Soul</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Raw soulful vocals paired with groove-heavy live energy.</span><br><br>" +
 
 "11:00pm - 11:50pm<br>" +
-"<span onclick=\"addEchidnaPick('THE DANDY WARHOLS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>The Dandy Warhols</b></span><br>" +
+"<span onclick=\"addEchidnaPick('THE DANDY WARHOLS','FRIDAY','11:00pm - 11:50pm',2300)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>The Dandy Warhols</b></span><br>" +
 "<span style='color:#ffd700'>Alt Rock / Psych Pop</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Hazy psych-rock hooks and festival-ready singalongs.</span><br><br>" +
 
 "12:20am - 1:05am<br>" +
-"<span onclick=\"addEchidnaPick('FAT DOG')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Fat Dog</b></span><br>" +
+"<span onclick=\"addEchidnaPick('FAT DOG','FRIDAY','12:20am - 1:05am',2420)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Fat Dog</b></span><br>" +
 "<span style='color:#ffd700'>Dance-Punk / New Rave</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Chaotic rave-punk built for very questionable late-night decisions.</span><br><br>" +
 
 "1:20am - 2:00am<br>" +
-"<span onclick=\"addEchidnaPick('SOPHIA STEL')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Sophia Stel</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SOPHIA STEL','FRIDAY','1:20am - 2:00am',2520)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Sophia Stel</b></span><br>" +
 "<span style='color:#ffd700'>Alt-Pop / Trip-Hop</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Trip-hop grooves blended with dreamy modern pop.</span><br><br>" +
 
 "2:10am - 2:55am<br>" +
-"<span onclick=\"addEchidnaPick('DJ LOVE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>DJ Love</b></span><br>" +
+"<span onclick=\"addEchidnaPick('DJ LOVE','FRIDAY','2:10am - 2:55am',2610)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>DJ Love</b></span><br>" +
 "<span style='color:#ffd700'>Hard House / Club</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Fast, high-energy club music designed for 2am decisions.</span><br><br>" +
 
 "3:00am - 4:00am<br>" +
-"<span onclick=\"addEchidnaPick('EMELYNE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Emelyne</b></span><br>" +
+"<span onclick=\"addEchidnaPick('EMELYNE','FRIDAY','3:00am - 4:00am',2700)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Emelyne</b></span><br>" +
 "<span style='color:#ffd700'>Bass / Funk / Electronic</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Deep funky selections loaded with groove.</span><br><br>" +
 
 "4:00am - 10:00am<br>" +
-"<span onclick=\"addEchidnaPick('SILENCE WEDGE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Silence Wedge</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SILENCE WEDGE','FRIDAY','4:00am - 10:00am',2800)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Silence Wedge</b></span><br>" +
 "<span style='color:#ffd700'>Festival Break (Quiet Hours)</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Go to camp. Hydrate. Regret nothing.</span>";
 
@@ -754,35 +758,35 @@ function showSaturday(){
 
 document.getElementById('timetable').innerHTML =
 
-"<b>SATURDAY</b><br><br>" +
+"<span style='color:#ff1493;font-size:36px;font-weight:900;text-transform:uppercase'>SATURDAY</span><br><br>" +
 
 "10:00am - 10:40am<br>" +
-"<span onclick=\"addEchidnaPick('CITY OF BALLARAT MUNICIPAL BRASS BAND')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>City Of Ballarat Municipal Brass Band</b></span><br>" +
+"<span onclick=\"addEchidnaPick('CITY OF BALLARAT MUNICIPAL BRASS BAND','SATURDAY','10:00am - 10:40am',101000)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>City Of Ballarat Municipal Brass Band</b></span><br>" +
 "<span style='color:#ffd700'>Brass Band</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Classic Meredith morning wake-up call in the amphitheatre.</span><br><br>" +
 
 "11:00am - 11:40am<br>" +
-"<span onclick=\"addEchidnaPick('BLUE COMMUNICATIONS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Blue Communications</b></span><br>" +
+"<span onclick=\"addEchidnaPick('BLUE COMMUNICATIONS','SATURDAY','11:00am - 11:40am',101100)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Blue Communications</b></span><br>" +
 "<span style='color:#ffd700'>Indie Rock / Jangle Pop</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Sun-soaked Melbourne guitar pop with scruffy edges.</span><br><br>" +
 
 "12:00pm - 12:40pm<br>" +
-"<span onclick=\"addEchidnaPick('TARA CLERKIN TRIO')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Tara Clerkin Trio</b></span><br>" +
+"<span onclick=\"addEchidnaPick('TARA CLERKIN TRIO','SATURDAY','12:00pm - 12:40pm',101200)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Tara Clerkin Trio</b></span><br>" +
 "<span style='color:#ffd700'>Jazz-Rock / Trip-Hop</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Dubby, meditative trip-hop and jazz-rock with Nightmares On Wax vibes.</span><br><br>" +
 
 "1:00pm - 1:40pm<br>" +
-"<span onclick=\"addEchidnaPick('DOCKER RIVER BAND')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Docker River Band</b></span><br>" +
+"<span onclick=\"addEchidnaPick('DOCKER RIVER BAND','SATURDAY','1:00pm - 1:40pm',101300)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Docker River Band</b></span><br>" +
 "<span style='color:#ffd700'>Desert Reggae / Rock / Soul</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Upbeat Central Australian desert reggae and dreamy guitar grooves.</span><br><br>" +
 
 "2:00pm - 2:40pm<br>" +
-"<span onclick=\"addEchidnaPick('TWISTED TEENS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Twisted Teens</b></span><br>" +
+"<span onclick=\"addEchidnaPick('TWISTED TEENS','SATURDAY','2:00pm - 2:40pm',101400)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Twisted Teens</b></span><br>" +
 "<span style='color:#ffd700'>Garage Punk / Slacker Rock</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Scuzzy New Orleans garage-punk with plenty of attitude.</span><br><br>" +
 
 "3:00pm - 3:40pm<br>" +
-"<span onclick=\"addEchidnaPick('KILLING HEIDI')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Killing Heidi</b></span><br>" +
+"<span onclick=\"addEchidnaPick('KILLING HEIDI','SATURDAY','3:00pm - 3:40pm',101500)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Killing Heidi</b></span><br>" +
 "<span style='color:#ffd700'>Aussie Alt-Rock / Pop-Rock</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Nostalgic late-90s and 2000s Australian rock anthems.</span><br><br>" +
 
@@ -792,17 +796,17 @@ document.getElementById('timetable').innerHTML =
 "<span style='color:#aaa;font-size:14px'>Afternoon announcements and stage changeover break.</span><br><br>" +
 
 "4:10pm - 5:00pm<br>" +
-"<span onclick=\"addEchidnaPick('D TRAIN & MONDO FREAKS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>D Train & Mondo Freaks</b></span><br>" +
+"<span onclick=\"addEchidnaPick('D TRAIN & MONDO FREAKS','SATURDAY','4:10pm - 5:00pm',101610)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>D Train & Mondo Freaks</b></span><br>" +
 "<span style='color:#ffd700'>Post-Disco / Boogie / Funk</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Classic 80s disco, boogie and funk goodness.</span><br><br>" +
 
 "5:20pm - 6:20pm<br>" +
-"<span onclick=\"addEchidnaPick('JORG KUNING')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Jorg Kuning</b></span><br>" +
+"<span onclick=\"addEchidnaPick('JORG KUNING','SATURDAY','5:20pm - 6:20pm',101720)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Jorg Kuning</b></span><br>" +
 "<span style='color:#ffd700'>Electro / IDM / Dubby House</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Playful bass-heavy electro and house with intricate synth work.</span><br><br>" +
 
 "6:40pm - 7:20pm<br>" +
-"<span onclick=\"addEchidnaPick('SHOW ME THE BODY')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Show Me The Body</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SHOW ME THE BODY','SATURDAY','6:40pm - 7:20pm',101840)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Show Me The Body</b></span><br>" +
 "<span style='color:#ffd700'>Hardcore Punk / Noise Rock</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Aggressive banjo-driven NYC hardcore.</span><br><br>" +
 
@@ -812,42 +816,42 @@ document.getElementById('timetable').innerHTML =
 "<span style='color:#aaa;font-size:14px'>Dinner break and evening announcements.</span><br><br>" +
 
 "7:50pm - 8:40pm<br>" +
-"<span onclick=\"addEchidnaPick('HIATUS KAIYOTE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Hiatus Kaiyote</b></span><br>" +
+"<span onclick=\"addEchidnaPick('HIATUS KAIYOTE','SATURDAY','7:50pm - 8:40pm',101950)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Hiatus Kaiyote</b></span><br>" +
 "<span style='color:#ffd700'>Future Soul / Neo-Soul / Funk</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Melbourne's premier neo-soul outfit and one of the weekend highlights.</span><br><br>" +
 
 "9:05pm - 10:05pm<br>" +
-"<span onclick=\"addEchidnaPick('EDDY CURRENT SUPPRESSION RING')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Eddy Current Suppression Ring</b></span><br>" +
+"<span onclick=\"addEchidnaPick('EDDY CURRENT SUPPRESSION RING','SATURDAY','9:05pm - 10:05pm',102105)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Eddy Current Suppression Ring</b></span><br>" +
 "<span style='color:#ffd700'>Garage Rock / Punk Rock</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Iconic Melbourne garage-rock powered by infectious basslines.</span><br><br>" +
 
 "10:30pm - 11:30pm<br>" +
-"<span onclick=\"addEchidnaPick('UNDERSCORES')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Underscores</b></span><br>" +
+"<span onclick=\"addEchidnaPick('UNDERSCORES','SATURDAY','10:30pm - 11:30pm',102230)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Underscores</b></span><br>" +
 "<span style='color:#ffd700'>Hyperpop / Electronic</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Explosive electronic-pop and massive late-night energy.</span><br><br>" +
 
 "12:00am - 1:00am<br>" +
-"<span onclick=\"addEchidnaPick('FCUKERS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>FCUKERS</b></span><br>" +
+"<span onclick=\"addEchidnaPick('FCUKERS','SATURDAY','12:00am - 1:00am',102400)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>FCUKERS</b></span><br>" +
 "<span style='color:#ffd700'>Electro-Pop / Indie Dance</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Infectious indie-dance grooves built for the amphitheatre.</span><br><br>" +
 
 "1:18am - 1:30am<br>" +
-"<span onclick=\"addEchidnaPick('MEREDITH SKY SHOW')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Meredith Sky Show</b></span><br>" +
+"<span onclick=\"addEchidnaPick('MEREDITH SKY SHOW','SATURDAY','1:18am - 1:30am',102518)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Meredith Sky Show</b></span><br>" +
 "<span style='color:#ffd700'>Festival Break (Spectacle)</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Midnight sky spectacle above the Supernatural Amphitheatre.</span><br><br>" +
 
 "1:30am - 3:00am<br>" +
-"<span onclick=\"addEchidnaPick('DJ SEINFELD')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>DJ Seinfeld</b></span><br>" +
+"<span onclick=\"addEchidnaPick('DJ SEINFELD','SATURDAY','1:30am - 3:00am',102530)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>DJ Seinfeld</b></span><br>" +
 "<span style='color:#ffd700'>Lo-Fi House / Melodic Electronic</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Emotional house music balancing chill grooves and peak-time energy.</span><br><br>" +
 
 "3:00am - 5:00am<br>" +
-"<span onclick=\"addEchidnaPick('YIKES')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Yikes</b></span><br>" +
+"<span onclick=\"addEchidnaPick('YIKES','SATURDAY','3:00am - 5:00am',102700)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Yikes</b></span><br>" +
 "<span style='color:#ffd700'>Deep / Broken Beat / House</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Percussive, rhythm-driven selections to keep the party alive.</span><br><br>" +
 
 "5:00am - 7:00am<br>" +
-"<span onclick=\"addEchidnaPick('MARCELLUS PITTMAN')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Marcellus Pittman</b></span><br>" +
+"<span onclick=\"addEchidnaPick('MARCELLUS PITTMAN','SATURDAY','5:00am - 7:00am',102900)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff1493'><b>Marcellus Pittman</b></span><br>" +
 "<span style='color:#ffd700'>Detroit House / Disco / Funk</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Legendary Detroit selector soundtracking the sunrise.</span>";
 
@@ -879,7 +883,7 @@ function showSunday(){
 
 document.getElementById('timetable').innerHTML =
 
-"<b>SUNDAY</b><br><br>" +
+"<span style='color:#ff6b6b;font-size:36px;font-weight:900;text-transform:uppercase'>SUNDAY</span><br><br>" +
 
 "<span style='color:#aaa;font-size:14px'>Special Guest MC: Zelda Moon • Interstitial Soundtrack: Greg Sher</span><br><br>" +
 
@@ -889,42 +893,42 @@ document.getElementById('timetable').innerHTML =
 "<span style='color:#aaa;font-size:14px'>Morning amphitheatre quiet hours before Sunday's finale.</span><br><br>" +
 
 "9:00am - 9:40am<br>" +
-"<span onclick=\"addEchidnaPick('MASTER SONG TAI CHI')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Master Song Tai Chi</b></span><br>" +
+"<span onclick=\"addEchidnaPick('MASTER SONG TAI CHI','SUNDAY','9:00am - 9:40am',200900)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Master Song Tai Chi</b></span><br>" +
 "<span style='color:#ffd700'>Wellness / Tai Chi</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Gentle morning movement and stretch session in the Sup'.</span><br><br>" +
 
 "10:00am - 10:40am<br>" +
-"<span onclick=\"addEchidnaPick('NU')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Nū</b></span><br>" +
+"<span onclick=\"addEchidnaPick('NU','SUNDAY','10:00am - 10:40am',201000)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Nū</b></span><br>" +
 "<span style='color:#ffd700'>Experimental Electronic / Ambient</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Avant-garde electronic textures and ambient exploration.</span><br><br>" +
 
 "11:00am - 11:40am<br>" +
-"<span onclick=\"addEchidnaPick('HANA STRETTON')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Hana Stretton</b></span><br>" +
+"<span onclick=\"addEchidnaPick('HANA STRETTON','SUNDAY','11:00am - 11:40am',201100)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Hana Stretton</b></span><br>" +
 "<span style='color:#ffd700'>Ambient Folk / Lo-Fi</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Quiet minimalist acoustic guitar and atmospheric field recordings.</span><br><br>" +
 
 "12:00pm - 12:40pm<br>" +
-"<span onclick=\"addEchidnaPick('THE BURES BAND')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>The Bures Band</b></span><br>" +
+"<span onclick=\"addEchidnaPick('THE BURES BAND','SUNDAY','12:00pm - 12:40pm',201200)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>The Bures Band</b></span><br>" +
 "<span style='color:#ffd700'>Folk-Rock / Blues / Americana</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Warm blues-infused folk-rock and guitar work with Khruangbin energy.</span><br><br>" +
 
 "1:00pm - 1:40pm<br>" +
-"<span onclick=\"addEchidnaPick('BIRDSNAKE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Birdsnake</b></span><br>" +
+"<span onclick=\"addEchidnaPick('BIRDSNAKE','SUNDAY','1:00pm - 1:40pm',201300)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Birdsnake</b></span><br>" +
 "<span style='color:#ffd700'>Downtempo / Psych Electronica</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Organic synth jams blended with dubby downtempo grooves.</span><br><br>" +
 
 "2:00pm - 2:30pm<br>" +
-"<span onclick=\"addEchidnaPick('THE MEREDITH GIFT')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>The Meredith Gift</b></span><br>" +
+"<span onclick=\"addEchidnaPick('THE MEREDITH GIFT','SUNDAY','2:00pm - 2:30pm',201400)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>The Meredith Gift</b></span><br>" +
 "<span style='color:#ffd700'>Festival Break (Tradition)</span><br>" +
 "<span style='color:#aaa;font-size:14px'>With Gabriella Bartonova and The Huxleys. The iconic nude running race tradition.</span><br><br>" +
 
 "2:30pm - 3:00pm<br>" +
-"<span onclick=\"addEchidnaPick('SALMON SISTERS')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Salmon Sisters</b></span><br>" +
+"<span onclick=\"addEchidnaPick('SALMON SISTERS','SUNDAY','2:30pm - 3:00pm',201430)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Salmon Sisters</b></span><br>" +
 "<span style='color:#ffd700'>Cabaret / Comedy / Performance</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Theatrical closing variety and cabaret chaos.</span><br><br>" +
 
 "3:00pm - 4:30pm<br>" +
-"<span onclick=\"addEchidnaPick('ZELDA MOON')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Special Guest MC: Zelda Moon</b></span><br>" +
+"<span onclick=\"addEchidnaPick('ZELDA MOON','SUNDAY','3:00pm - 4:30pm',201500)\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#ff6b6b'><b>Special Guest MC: Zelda Moon</b></span><br>" +
 "<span style='color:#ffd700'>Festival Wrap / Interstitials</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Closing announcements and final interstitials before gates close.</span><br><br>" +
 
@@ -986,9 +990,9 @@ quests[Math.floor(Math.random()*quests.length)];
 
 let echidnaList = [];
 
-function addEchidnaPick(band){
+function addEchidnaPick(band, day, time, sort){
 
-if(echidnaList.includes(band)){
+if(echidnaList.some(item => item.band === band)){
 
 const removeBand = confirm(
 "Remove " + band + " from your Echidna Trail?"
@@ -999,12 +1003,16 @@ return;
 }
 
 echidnaList =
-echidnaList.filter(item => item !== band);
-
+echidnaList.filter(item => item.band !== band);
 }
 else{
 
-echidnaList.push(band);
+echidnaList.push({
+    band,
+    day,
+    time,
+    sort
+});
 
 }
 
@@ -1018,10 +1026,52 @@ else{
 
 document.getElementById('echidnaPicks').innerHTML =
 "<span style='color:#d291ff;font-weight:bold'>" +
-echidnaList.join("<br>") +
+echidnaList
+.sort((a,b) => a.sort - b.sort)
+.reduce((html, item, index, arr) => {
+
+let dayHeading = "";
+
+if(index === 0 || item.day !== arr[index - 1].day){
+
+    let dayColor = "#90ee90";
+
+    if(item.day === "SATURDAY"){
+        dayColor = "#ff1493";
+    }
+
+    if(item.day === "SUNDAY"){
+        dayColor = "#ff6b6b";
+    }
+
+    dayHeading =
+    "<br><br><span style='color:" + dayColor + ";font-size:24px;font-weight:bold'>" +
+    item.day +
+    "</span><br><br>";
+}
+
+return html +
+dayHeading +
+item.time + "<br>" +
+item.band + "<br><br>";
+
+}, "") +
 "</span>";
 
 }
+
+}
+
+function clearEchidnaTrail(){
+
+    if(!confirm("Clear the entire Echidna Trail?")){
+        return;
+    }
+
+    echidnaList = [];
+
+    document.getElementById('echidnaPicks').innerHTML =
+    "No acts saved yet.";
 
 }
 
