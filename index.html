@@ -91,15 +91,15 @@ No acts saved yet.
 
 <h2>📅 Festival Timetable</h2>
 
-<button onclick="showFriday()">
+<button onclick="toggleFriday()">
 Friday
 </button>
 
-<button onclick="showSaturday()">
+<button onclick="toggleSaturday()">
 Saturday
 </button>
 
-<button onclick="showSunday()">
+<button onclick="toggleSunday()">
 Sunday
 </button>
 
@@ -107,12 +107,28 @@ Sunday
 
 </div>
 
+<div class="card">
 
-<button onclick="showArtistGuide()">
-Consult The Lineup
+<h2>🎵 Jay Recommends</h2>
+
+<button id="jayButton" onclick="toggleJayRecommends()">
+Show Jay's Picks
 </button>
 
-<p id="artistGuide"></p>
+<p id="artist"></p>
+
+</div>
+
+<div class="card">
+
+<h2 style="color:#ff69b4">
+🎉 After Dark
+</h2>
+
+<p>
+The serious planning section ends here.
+Questionable decisions begin below.
+</p>
 
 </div>
 
@@ -144,18 +160,6 @@ Assess My Situation
 </button>
 
 <p id="cooked"></p>
-
-</div>
-
-<div class="card">
-
-<h2>🎵 Who Should I See?</h2>
-
-<button onclick="recommendArtist()">
-Consult The Sheep
-</button>
-
-<p id="artist"></p>
 
 </div>
 
@@ -462,30 +466,64 @@ ideas[Math.floor(Math.random()*ideas.length)];
 
 }
 
-function recommendArtist(){
+let jayVisible = false;
 
-const artists = [
+function toggleJayRecommends(){
 
-"🎸 Hiatus Kaiyote<br><br>If this makes sense immediately, you're listening wrong.",
+const artist =
+document.getElementById('artist');
 
-"🎸 Eddy Current Suppression Ring<br><br>Australian garage rock should probably be available on Medicare.",
+const button =
+document.getElementById('jayButton');
 
-"🎸 Underscores<br><br>Your younger friends will act like they've known them forever.",
+if(jayVisible){
 
-"🎸 FCUKERS<br><br>This is either brilliant or you're standing too close to a speaker.",
+artist.innerHTML = "";
 
-"🎸 DJ Seinfeld<br><br>You came for one song. You're leaving 90 minutes later.",
+button.innerText =
+"Show Jay's Picks";
 
-"🎸 Dijon's Ghost Bathtub<br><br>This band may or may not exist. Trust The Oracle.",
-
-"🎸 The Dandy Warhols<br><br>You suddenly remember a song you haven't heard in 15 years."
-
-];
-
-document.getElementById('artist').innerHTML =
-artists[Math.floor(Math.random()*artists.length)];
+jayVisible = false;
 
 }
+else{
+
+artist.innerHTML =
+
+"<span style='color:#ffd700;font-size:24px;font-weight:bold'>FRIDAY</span><br><br>" +
+
+"🎙 <span style='color:#4db8ff;font-weight:bold'>ELLA THOMPSON</span><br><b>6:00pm - 6:40pm</b><br><br>Warm soul and groove. Perfect Friday afternoon energy.<br><br>" +
+
+"🎤 <span style='color:#4db8ff;font-weight:bold'>DIJON</span><br><b>9:25pm - 10:25pm</b><br><br>His first Australian performance. Full live band. One of the sets I'm most curious about. Get off your camp chair and find out what the fuss is about.<br><br>" +
+
+"🌅 <span style='color:#4db8ff;font-weight:bold'>EMELYNE</span><br><b>3:00am - 4:00am</b><br><br>Late-night bass, funk and electronics. Proof that some of the best Meredith decisions happen after midnight.<br><br>" +
+
+"<hr><br>" +
+
+"<span style='color:#ffd700;font-size:24px;font-weight:bold'>SATURDAY</span><br><br>" +
+
+"💃 <span style='color:#4db8ff;font-weight:bold'>D TRAIN & MONDO FREAKS</span><br><b>4:10pm - 5:00pm</b><br><br>Potential sleeper hit of the weekend. Disco, funk and groove. Could be the set everyone wonders why they nearly skipped.<br><br>" +
+
+"⭐ <span style='color:#4db8ff;font-weight:bold'>KILLING HEIDI</span><br><b>3:00pm - 3:40pm</b><br><br>Recently saw them at the Push Festival and they absolutely delivered.<br><br>" +
+
+"🎷 <span style='color:#4db8ff;font-weight:bold'>HIATUS KAIYOTE</span><br><b>7:50pm - 8:40pm</b><br><br>World-class musicianship from one of Melbourne's best bands.<br><br>" +
+
+"⚡ <span style='color:#4db8ff;font-weight:bold'>EDDY CURRENT SUPPRESSION RING</span><br><b>9:05pm - 10:05pm</b><br><br>Raw Australian garage rock done properly. Prioritise this one.<br><br>" +
+
+"🥇 <span style='color:#4db8ff;font-weight:bold'>FCUKERS</span><br><b>12:00am - 1:00am</b><br><br>Current festival favourite. If you're only taking one recommendation from me all weekend, make it this one.<br><br>" +
+
+"🥈 <span style='color:#4db8ff;font-weight:bold'>DJ SEINFELD</span><br><b>1:30am - 3:00am</b><br><br>A close second favourite. If you're thinking 'just a couple of songs', you've already lost.<br><br>" +
+
+"🦔 <span style='color:#4db8ff;font-weight:bold'>ECHIDNA PICK: YIKES</span><br><b>3:00am - 5:00am</b><br><br>Broken beats and deep grooves. Perfect for questionable 3am decisions.<br><br>" +
+
+"🦔 <span style='color:#4db8ff;font-weight:bold'>ECHIDNA PICK: MARCELLUS PITTMAN</span><br><b>5:00am - 7:00am</b><br><br>Detroit royalty and a potential weekend discovery.";
+
+jayVisible = true;
+
+}
+
+}
+
 function howCooked(){
 
 const levels = [
@@ -587,6 +625,27 @@ navigator.clipboard.writeText(
 alert("Meeting point message copied.");
 }
 
+let fridayVisible = false;
+
+function toggleFriday(){
+
+if(fridayVisible){
+
+document.getElementById('timetable').innerHTML = "";
+
+fridayVisible = false;
+
+}
+else{
+
+showFriday();
+
+fridayVisible = true;
+
+}
+
+}
+
 function showFriday(){
 
 document.getElementById('timetable').innerHTML =
@@ -667,6 +726,27 @@ document.getElementById('timetable').innerHTML =
 "<span onclick=\"addEchidnaPick('SILENCE WEDGE')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Silence Wedge</b></span><br>" +
 "<span style='color:#ffd700'>Festival Break (Quiet Hours)</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Go to camp. Hydrate. Regret nothing.</span>";
+
+}
+
+let saturdayVisible = false;
+
+function toggleSaturday(){
+
+if(saturdayVisible){
+
+document.getElementById('timetable').innerHTML = "";
+
+saturdayVisible = false;
+
+}
+else{
+
+showSaturday();
+
+saturdayVisible = true;
+
+}
 
 }
 
@@ -770,6 +850,27 @@ document.getElementById('timetable').innerHTML =
 "<span onclick=\"addEchidnaPick('MARCELLUS PITTMAN')\" style='font-size:20px;text-transform:uppercase;cursor:pointer;color:#90ee90'><b>Marcellus Pittman</b></span><br>" +
 "<span style='color:#ffd700'>Detroit House / Disco / Funk</span><br>" +
 "<span style='color:#aaa;font-size:14px'>Legendary Detroit selector soundtracking the sunrise.</span>";
+
+}
+
+let sundayVisible = false;
+
+function toggleSunday(){
+
+if(sundayVisible){
+
+document.getElementById('timetable').innerHTML = "";
+
+sundayVisible = false;
+
+}
+else{
+
+showSunday();
+
+sundayVisible = true;
+
+}
 
 }
 
